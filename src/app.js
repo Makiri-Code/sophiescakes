@@ -39,7 +39,10 @@ app.use(express.json());
 
 app.use(
   cors({
-    origin: ["http://localhost:5173", "https://sophiescakes.onrender.com"],
+    origin: [
+      "http://localhost:5173",
+      "https://sophiescakes.makiricodes.com.ng",
+    ],
     credentials: true,
   }),
 );
