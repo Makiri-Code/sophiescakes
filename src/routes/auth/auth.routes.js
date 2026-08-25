@@ -37,7 +37,7 @@ passport.serializeUser((user, done) => {
 });
 // Get Session form cookie
 passport.deserializeUser((userObj, done) => {
-  console.log(userObj);
+  // console.log(userObj);
   done(null, userObj);
 });
 
@@ -64,7 +64,7 @@ AuthRouter.get(
     const redirect = req?.session?.redirectAfterLogin || "/";
 
     delete req.session.redirectAfterLogin;
-    console.log(req.user);
+    // console.log(req.user);
 
     return res.redirect(`https://sophiescakes.makiricodes.com.ng${redirect}`);
   },
