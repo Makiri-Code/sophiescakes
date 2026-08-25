@@ -57,7 +57,7 @@ AuthRouter.get(
 AuthRouter.get(
   "/google/callback",
   passport.authenticate("google", {
-    failureRedirect: "http://localhost:5173/login",
+    failureRedirect: "https://sophiescakes.makiricodes.com.ng/login",
     session: true,
   }),
   (req, res) => {
@@ -66,7 +66,7 @@ AuthRouter.get(
     delete req.session.redirectAfterLogin;
     console.log(req.user);
 
-    return res.redirect(`http://localhost:5173${redirect}`);
+    return res.redirect(`https://sophiescakes.makiricodes.com.ng${redirect}`);
   },
 );
 
