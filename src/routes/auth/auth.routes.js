@@ -8,7 +8,7 @@ const { Strategy } = require("passport-google-oauth20");
 const { saveCustomer } = require("../../models/customer.model");
 
 const AUTH_OPTIONS = {
-  callbackURL: "/auth/google/callback",
+  callbackURL: process.env.GOOGLE_CALLBACK_URL,
   clientID: process.env.GOOGLE_CLIENT_ID,
   clientSecret: process.env.GOOGLE_CLIENT_SECRET,
 };
