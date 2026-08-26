@@ -27,6 +27,7 @@ app.use(
     name: "session",
     maxAge: 24 * 60 * 60 * 1000,
     keys: [config.COOKIE_KEY_1, config.COOKIE_KEY_2],
+    sameSite: "lax",
   }),
 );
 

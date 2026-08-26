@@ -24,6 +24,7 @@ async function verifyCallback(accessToken, refreshToken, profile, done) {
       image: profile.photos[0]?.value,
     };
     const user = await saveCustomer(customerData);
+    console.log(user);
     return done(null, { id: user.googleId, role: user.role });
   } catch (error) {
     console.log(error);
@@ -37,7 +38,7 @@ passport.serializeUser((user, done) => {
 });
 // Get Session form cookie
 passport.deserializeUser((userObj, done) => {
-  // console.log(userObj);
+  console.log(userObj);
   done(null, userObj);
 });
 
@@ -49,11 +50,13 @@ AuthRouter.get(
     req.session.redirectAfterLogin = safeRedirect;
     next();
   },
+
   passport.authenticate("google", {
     scope: ["email", "profile"],
   }),
 );
 
+// LOGIN ROUTE
 AuthRouter.get(
   "/google/callback",
   passport.authenticate("google", {
@@ -61,15 +64,17 @@ AuthRouter.get(
     session: true,
   }),
   (req, res) => {
+    console.log(req.user, req.session);
     const redirect = req?.session?.redirectAfterLogin || "/";
 
     delete req.session.redirectAfterLogin;
-    // console.log(req.user);
+    console.log(req.user);
 
     return res.redirect(`https://sophiescakes.makiricodes.com.ng${redirect}`);
   },
 );
 
+// LOGOUT ROUTE
 AuthRouter.post("/logout", checkLoggedInUser, (req, res) => {
   req.logout((err) => {
     if (err) {

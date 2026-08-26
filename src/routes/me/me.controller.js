@@ -6,6 +6,7 @@ const AppError = require("../../utils/appError");
 const { catchAsync } = require("../../utils/catchAsync");
 
 const htppGetMyAccount = catchAsync(async function (req, res, next) {
+  console.log(req.user);
   const user = await getCustomerById(req.user.id);
   if (!user) return next(new AppError("No user found", 404));
   res.status(200).json({
