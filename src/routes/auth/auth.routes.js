@@ -33,10 +33,14 @@ async function verifyCallback(accessToken, refreshToken, profile, done) {
 
 // Save session to cookie
 passport.serializeUser((user, done) => {
+  console.log("===============");
+  console.log("user", user);
   done(null, user);
 });
 // Get Session form cookie
 passport.deserializeUser((userObj, done) => {
+  console.log("UserObj:", userObj);
+  console.log("=================");
   done(null, userObj);
 });
 
@@ -62,6 +66,9 @@ AuthRouter.get(
     session: true,
   }),
   (req, res) => {
+    console.log("========REQ.USER=======");
+    console.log("user:", req.user);
+
     const redirect = req?.session?.redirectAfterLogin || "/";
     delete req.session.redirectAfterLogin;
     return res.redirect(`https://sophiescakes.makiricodes.com.ng${redirect}`);
