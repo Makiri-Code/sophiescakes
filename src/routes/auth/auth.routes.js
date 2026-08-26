@@ -24,10 +24,9 @@ async function verifyCallback(accessToken, refreshToken, profile, done) {
       image: profile.photos[0]?.value,
     };
     const user = await saveCustomer(customerData);
-    console.log(user);
+
     return done(null, { id: user.googleId, role: user.role });
   } catch (error) {
-    console.log(error);
     return done(error, null);
   }
 }
@@ -38,7 +37,6 @@ passport.serializeUser((user, done) => {
 });
 // Get Session form cookie
 passport.deserializeUser((userObj, done) => {
-  console.log(userObj);
   done(null, userObj);
 });
 
@@ -64,12 +62,8 @@ AuthRouter.get(
     session: true,
   }),
   (req, res) => {
-    console.log(req.user, req.session);
     const redirect = req?.session?.redirectAfterLogin || "/";
-
     delete req.session.redirectAfterLogin;
-    console.log(req.user);
-
     return res.redirect(`https://sophiescakes.makiricodes.com.ng${redirect}`);
   },
 );
