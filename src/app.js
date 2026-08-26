@@ -22,11 +22,15 @@ const app = express();
 
 app.use(helmet());
 
+app.set("trust proxy", 1);
+
 app.use(
   cookieSession({
     name: "session",
     maxAge: 24 * 60 * 60 * 1000,
     keys: [config.COOKIE_KEY_1, config.COOKIE_KEY_2],
+    httpOnly: true,
+    secure: true,
     sameSite: "lax",
   }),
 );
@@ -55,9 +59,9 @@ app.use("/categories", categoriesRoutes);
 
 app.use("/auth", AuthRouter);
 
-app.use("/orders", orderRoute);
-
 app.use("/me", userRouter);
+
+app.use("/orders", orderRoute);
 
 app.use(globalErrorController);
 
