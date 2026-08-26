@@ -31,7 +31,7 @@ app.use(
     keys: [config.COOKIE_KEY_1, config.COOKIE_KEY_2],
     httpOnly: true,
     secure: true,
-    sameSite: "lax",
+    sameSite: "none",
   }),
 );
 
@@ -51,6 +51,7 @@ app.use(
     credentials: true,
   }),
 );
+
 app.use(morgan("combined"));
 
 app.use("/products", productsRoutes);
